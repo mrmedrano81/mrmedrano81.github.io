@@ -1,87 +1,188 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mike Medrano</title>
-    <link rel="stylesheet" href="style.css">
-    <!----Font awesome cdn  font icon css -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mike Medrano</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
 </head>
 <body>
-     <div class="hero-header">
-        <div class="wrapper">
-            <header>
-                <div class="logo">
-                    <i class="fa-solid fa-m"></i>
-                    <div class="logo-text">Mike Medrano</div>
-                </div>
-                <nav>
-                    <div class="togglebtn">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
-                    <ul class="navlinks">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="portfolio.html">Portfolio</a></li>
-                    </ul>
-                </nav>
-            </header>
-            <div class="container">
-                 <div class="hero-pic">
-                    <img src="images/main_photo.jpg" alt="profile pic">
-                 </div>
-                 <div class="hero-text">
-                    <h5>Hi! I'm a <span class="input"></span></h5>
-                    <h1>Mike Medrano</h1>
-                    <p> A developer with a background in computer engineering passionate about
-                        designing and building software applications and projects ranging from AI to video games.
-                    </p>
 
-                    <div class="btn-group">
-                       <a href="files/mrmedrano_resume.pdf" class="btn active" target="_blank">Resume</a>
-                    </div>
-                    <div class="social">
-                        <span class="contact-info">
-                            <span class="contact-item">
-                                <i class="fa-brands fa-linkedin"></i>          
-                                <a href="https://www.linkedin.com/in/michael-medrano-46aa37259/" class="social-icon" target="_blank">LinkedIn</a>
-                            </span>
-                            <span class="contact-item">
-                                <i class="fa-solid fa-envelope"></i>
-                                <a href="mailto:michael.ranola.medrano@gmail.com" class="social-icon">michael.ranola.medrano@gmail.com</a>
-                            </span>
-                            <span class="contact-item">
-                                <i class="fa-solid fa-phone"></i>
-                                <a href="tel:+639672055382" class="social-icon">+639672055382</a>
-                            </span>
-                        </span>
-                    </div>
-                 </div>
-            </div>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-badge">M</div>
+      <span class="logo-text">Mike Medrano</span>
+    </div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li>
+          <a href="index.html" class="nav-link active">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="portfolio.html" class="nav-link">
+            <i class="fa-solid fa-briefcase"></i>
+            <span>Portfolio</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <div class="sidebar-bottom">
+      <ul>
+        <li>
+          <a href="https://github.com/mrmedrano81" class="nav-link" target="_blank">
+            <i class="fa-brands fa-github"></i>
+            <span>GitHub</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/michael-medrano-46aa37259/" class="nav-link" target="_blank">
+            <i class="fa-brands fa-linkedin"></i>
+            <span>LinkedIn</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle navigation">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main Content -->
+  <main class="page-content">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-photo reveal">
+          <img src="images/main_photo.jpg" alt="Mike Medrano">
         </div>
-     </div>
-     <!---typed js for typing text effect-->
-     <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.10/typed.min.js"></script>
-     <script>
-        /** creating button click show hide navbar **/
-        var togglebtn=document.querySelector(".togglebtn");
-        var nav=document.querySelector(".navlinks");
-        var links=document.querySelector(".navlinks li");
+        <div class="hero-text">
+          <p class="hero-tag reveal d1">// <span id="typed-output"></span></p>
+          <h1 class="reveal d2">Mike<br>Medrano</h1>
+          <p class="hero-desc reveal d3">
+            A developer with a background in computer engineering, passionate about building
+            software spanning AI, embedded systems, and video games.
+          </p>
+          <div class="hero-actions reveal d4">
+            <a href="files/mrmedrano_resume.pdf" class="btn-primary" target="_blank">
+              <i class="fa-solid fa-file-arrow-down"></i> Resume
+            </a>
+            <a href="portfolio.html" class="btn-ghost">
+              View Work <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+          <div class="hero-contact reveal d4">
+            <a href="mailto:michael.ranola.medrano@gmail.com" class="contact-pill">
+              <i class="fa-solid fa-envelope"></i> michael.ranola.medrano@gmail.com
+            </a>
+            <a href="tel:+639672055382" class="contact-pill">
+              <i class="fa-solid fa-phone"></i> +63 967 205 5382
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        togglebtn.addEventListener("click", function(){
-            this.classList.toggle("click");
-            nav.classList.toggle("open");
-        })
+    <!-- About / Skills -->
+    <section class="about">
+      <div class="about-inner">
+        <div class="section-label reveal">// about</div>
+        <h2 class="about-heading reveal d1">Background &amp; Skills</h2>
+        <p class="about-bio reveal d2">
+          I'm a computer engineering graduate from UP Diliman with hands-on experience across the
+          full stack — from training ML models and deploying them on microcontrollers, to shipping
+          game prototypes and web services. I enjoy working at the intersection of hardware, software,
+          and creative problem-solving.
+        </p>
+        <div class="skills-grid">
+          <div class="skill-card reveal d1">
+            <div class="skill-icon"><i class="fa-solid fa-code"></i></div>
+            <h3>Languages</h3>
+            <div class="tag-row">
+              <span class="tag">C</span>
+              <span class="tag">C++</span>
+              <span class="tag">Python</span>
+              <span class="tag">Java</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </div>
+          <div class="skill-card reveal d2">
+            <div class="skill-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+            <h3>Tools &amp; Infra</h3>
+            <div class="tag-row">
+              <span class="tag">Docker</span>
+              <span class="tag">CMake</span>
+              <span class="tag">Git</span>
+              <span class="tag">Spring Boot</span>
+              <span class="tag">Maven</span>
+            </div>
+          </div>
+          <div class="skill-card reveal d3">
+            <div class="skill-icon"><i class="fa-solid fa-microchip"></i></div>
+            <h3>Domains</h3>
+            <div class="tag-row">
+              <span class="tag">TinyML</span>
+              <span class="tag">Game Dev</span>
+              <span class="tag">Deep Learning</span>
+              <span class="tag">Embedded</span>
+            </div>
+          </div>
+          <div class="skill-card reveal d4">
+            <div class="skill-icon"><i class="fa-solid fa-layer-group"></i></div>
+            <h3>Frameworks</h3>
+            <div class="tag-row">
+              <span class="tag">Unity</span>
+              <span class="tag">PyTorch</span>
+              <span class="tag">TF Lite</span>
+              <span class="tag">Gradio</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        var typed=new Typed(".input",{
-            strings:["Software Developer", "Game Programmer","Game Developer"],
-            typedSpeed:55,
-            backSpeed:55,
-            loop:true
-        })
-     </script>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.10/typed.min.js"></script>
+  <script>
+    // Sidebar toggle
+    const toggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+
+    toggle.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('open');
+    });
+    overlay.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('open');
+    });
+
+    // Typed.js
+    new Typed('#typed-output', {
+      strings: ['Software Developer', 'Game Programmer', 'ML Engineer'],
+      typeSpeed: 50,
+      backSpeed: 35,
+      loop: true
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('in-view');
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => io.observe(el));
+  </script>
 </body>
 </html>

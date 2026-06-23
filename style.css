@@ -1,296 +1,245 @@
-*{
-    box-sizing: border-box;
-    padding: 0;
-    margin: 0;
-    font-family: FreeMono, monospace;
-    text-decoration: none;
-}
-body{
-    overflow-x: hidden;
-}
-.hero-header{
-    width:100%;
-    height: 100%;
-    min-height: 100vh;
-    background: #222;
+/* style.css — home page specific styles */
+
+/* ── Hero ─────────────────────────────────────── */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 80px 64px;
+  border-bottom: 1px solid var(--border);
 }
 
-
-.wrapper{
-    width:1280px;
-    max-width: 95%;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-header{
-    padding: 40px 0 30px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-}
-.logo{
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-}
-.logo i{
-    height: 45px;
-    width:45px;
-    background-color: #007ced;
-    border-radius: 50%;
-    color:#fff;
-    font-weight: 700;
-    font-size: 1.5rem;
-    padding: 10px;
-    margin-right: 5px;
-    cursor: pointer;
-    text-align: center;
-    
-}
-.logo .logo-text{
-    font-size: 24px;
-    font-weight: 500;
-    margin-left: 0.7rem;
-    color:#fff;
-}
-nav .togglebtn{
-    width: 35px;
-    height: 35px;
-    position: absolute;
-    top:45px;
-    right: 3%;
-    z-index: 5;
-    cursor: pointer;
-    display: none;
-}
-nav .togglebtn span{
-    display: block;
-    background-color: #007ced;
-    margin: 5px 0px;
-    width:100%;
-    height:3px;
-    transition: 0.3s;
-    transition-property:  transform, opacity;
-
-}
-nav .navlinks{
-    list-style-type: none;
-}
-nav .navlinks li{
-    display: inline-block;
-}
-nav .navlinks li a{
-     color:#e5e5e5;
-     margin-right: 2.5rem;
+.hero-inner {
+  display: flex;
+  align-items: center;
+  gap: 72px;
+  max-width: 860px;
+  width: 100%;
 }
 
-nav .navlinks li a:hover{
-    color:#007ced;
-    margin-right: 2.5rem;
+.hero-photo {
+  flex-shrink: 0;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--border-accent);
+  box-shadow: 0 0 0 8px var(--accent-glow), 0 24px 56px rgba(0, 0, 0, 0.5);
 }
 
-.container {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    padding-top:4rem;
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
 }
-.container .hero-pic{
-    width: 300px;
-    height: 300px;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 15px solid #444;
-    box-shadow: 5px 7px 25px rgba(0,0,0,0.5);
+
+.hero-photo:hover img {
+  transform: scale(1.06);
 }
-.hero-pic img{
-    height: 100%;
-    width:100%;
-    transition: 0.5s;
+
+.hero-tag {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--accent);
+  margin-bottom: 14px;
+  letter-spacing: 0.03em;
 }
-.hero-pic img:hover{
-    transform: scale(1.2);
+
+.hero-text h1 {
+  font-family: var(--mono);
+  font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.1;
+  margin-bottom: 20px;
+  letter-spacing: -0.025em;
 }
-.hero-text{
-    max-width: 500px;
-    display: flex;
+
+.hero-desc {
+  font-size: 0.975rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  max-width: 400px;
+  margin-bottom: 36px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: 8px;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.btn-primary:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
+}
+
+.btn-ghost:hover {
+  background: var(--accent-glow);
+  border-color: var(--border-accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.hero-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding: 5px 12px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.contact-pill:hover {
+  color: var(--text-primary);
+  border-color: var(--border-accent);
+  background: var(--accent-glow);
+}
+
+.contact-pill i {
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+/* ── About / Skills ───────────────────────────── */
+
+.about {
+  padding: 88px 64px;
+}
+
+.about-inner {
+  max-width: 860px;
+}
+
+.about-heading {
+  font-family: var(--mono);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 18px;
+}
+
+.about-bio {
+  font-size: 0.975rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  max-width: 600px;
+  margin-bottom: 52px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 14px;
+}
+
+.skill-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.skill-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-2px);
+}
+
+.skill-icon {
+  font-size: 1.1rem;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.skill-card h3 {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-size: 0.72rem;
+  font-family: var(--mono);
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 3px 8px;
+}
+
+/* ── Responsive ───────────────────────────────── */
+
+@media (max-width: 960px) {
+  .hero { padding: 60px 40px; }
+  .hero-inner { gap: 48px; }
+  .about { padding: 64px 40px; }
+}
+
+@media (max-width: 680px) {
+  .hero {
+    padding: 48px 24px;
+    align-items: flex-start;
+  }
+  .hero-inner {
     flex-direction: column;
-}
-.hero-text h5{
-    color:#e5e5e5;
-    font-size: 14px;
-}
-.hero-text h5 span{
-    color:#007ced;
-    font-size: 16px;
-}
-.hero-text h1{
-    color: #007ced;
-    font-size: 3rem;
-}
-.hero-text p{
-    color:#e5e5e5;
-
-}
-.btn-group{
-    margin:45px 0;
-}
-.btn-group .btn{
-    border-color: #d5d5d5;
-    color:#fff;
-    background-color: #333;
-    padding: 12px 25px;
-    margin: 5px 0px;
-    margin-right:7px;
-    border-radius: 30px;
-    border:2px solid #e5e5e5;
-    box-shadow:  0 10px 10px -8px rgb(0 0 0 / 78%);
-    transition: all 0.3s ease;
-    cursor: pointer;
-}
-
-.btn-group .btn.active {
-    background-color: #333; /* Active button color */
-}
-
-.btn-group .btn:hover {
-    background-color: #686868af; /* Change background color on hover */
-    transform: scale(2); /* Slightly enlarge the button */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Add shadow for emphasis */
-}
-
-.btn.active{
-    border-color: #007ced;
-}
-
-.hero-text .social i{
-    color: #e5e5e5;
-    font-size: 18px;
-    margin-right: 0px;
-    transition: 0.5s;
-}
-
-.hero-text .social i:hover{
-    color:#007ced;
-    transform: rotate(360deg);
-}
-
-.social {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.contact-info {
-    display: flex;
-    align-items: center;
-    gap: 10px; /* Space between elements */
-    font-size: 0.9rem; /* Adjust text size */
-    color: #2c3e50; /* Default text color */
-}
-
-.contact-info a {
-    text-decoration: none; /* Remove underline */
-    margin-right: 10px;
-    color: #ffffff; /* Default link color */
-}
-
-.contact-info a:hover {
-    color: #007ced; /* Hover color for links */
-}
-
-
-.social-icon {
-    font-size: 0.9rem;
-}
-
-.contact-item {
-    display: flex;
-    align-items: center;
-    gap: 5px; /* Space between the icon and text */
-}
-
-.contact-item i {
-    font-size: 18px; /* Icon size */
-    color: #0077b5;
-    transition: transform 0.3s ease; /* Smooth rotation effect */
-}
-
-.contact-item a {
-    text-decoration: none;
-    color: #ffffff;
-}
-
-.contact-item a:hover {
-    color: #007ced;
-}
-
-.contact-item a:hover + i, /* Ensure no unintended icon rotates */
-.contact-item:hover i { 
-    color: #007ced; /* Hover color for links */
-    transform: rotate(360deg); /* Full rotation on hover */
-}
-
-
-/* Respnosiv design & displaying navbar for small screen */
-@media(max-width:930px)
-{
-    nav .togglebtn{
-        display: initial;
-    }
-    /* for toggle button**/
-    .click {
-        top:45px;
-    }
-    .click span{
-        position: absolute;
-        margin-top:12px
-    }
-    .click span:first-child{
-        transform: rotate(-40deg);
-    }
-    .click span:nth-child(2)
-    {
-        opacity: 0;
-        margin:0;
-    }
-    .click span:last-child{
-        transform: rotate(45deg);
-        top:0;
-    }
-    nav .navlinks{
-        position: absolute;
-        top:110px;
-        right:-100%;
-        bottom: 0;
-        width: 60%;
-        height: 100vh;
-        background-color: #222;
-        z-index: 3;
-        box-shadow: 5px 13px 30px rgba(0,0,0,0.1);
-        transition: 0.5s;
-        padding: 25px 0px;
-    }
-    nav .navlinks li{
-        display: block;
-    }
-    nav .navlinks li a{
-        display: block;
-        margin-bottom: 15px;
-        text-align: center;
-    }
-    nav .navlinks.open{
-        right:0;
-    }
-}
-@media(max-width:768px)
-{
-    .container{
-        flex-direction: column;
-        padding-top:2rem
-    }
-    .hero-text{
-        padding:40px 0px;
-    }
+    gap: 32px;
+    text-align: center;
+  }
+  .hero-photo { width: 160px; height: 160px; }
+  .hero-actions { justify-content: center; }
+  .hero-contact { justify-content: center; }
+  .hero-desc { max-width: 100%; }
+  .about { padding: 48px 24px; }
 }

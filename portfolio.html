@@ -1,71 +1,129 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - Mike Medrano</title>
-    <link rel="stylesheet" href="portfolioStyle.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio — Mike Medrano</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="portfolioStyle.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
 </head>
 <body>
-    <div class="portfolio-header">
-        <div class="wrapper">
-            <header>
-                <div class="logo">
-                    <i class="fa-solid fa-m"></i>
-                    <div class="logo-text">Mike Medrano</div>
-                </div>
-                <nav>
-                    <div class="togglebtn">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
-                    <ul class="navlinks">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="portfolio.html" class="active">Portfolio</a></li>
-                    </ul>
-                </nav>
-            </header>
-            <div class="portfolio-container">
-                <h1>Portfolio</h1>
-                <p></p>
-                
-                <div class="portfolio-items">
-                    <!-- Example Project 1 -->
-                    <div class="portfolio-item">
-                        <img src="images/undergrad.png" alt="Project 1">
-                        <h3>Undergraduate Works</h3>
-                        <p>Projects and coursework I've worked on during my 
-                           BS computer engineering program.</p>
-                        <a href="undergrad.html" class="btn">View Projects and Coursework</a>
-                    </div>
-                    
-                    <!-- Example Project 2 -->
-                    <div class="portfolio-item">
-                        <img src="images/gridguardians.png" alt="Project 2">
-                        <h3>Game Development</h3>
-                        <p>A collection of video game projects under our indie 
-                           game studio. Try them out by clicking <b class="inline-text">View Games</b> button 
-                           or check out the source code in the <b class="inline-text">View Github</b> button.
-                        </p>
-                        <a href="https://mrmedrano81.itch.io/" class="btn" target="_blank">View Games</a>
-                        <a href="https://github.com/orgs/Spiral-Forge-Studio/repositories" class="btn" target="_blank">View Github</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.10/typed.min.js"></script>
-    <script>
-        var togglebtn = document.querySelector(".togglebtn");
-        var nav = document.querySelector(".navlinks");
 
-        togglebtn.addEventListener("click", function() {
-            this.classList.toggle("click");
-            nav.classList.toggle("open");
-        });
-    </script>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-badge">M</div>
+      <span class="logo-text">Mike Medrano</span>
+    </div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li>
+          <a href="index.html" class="nav-link">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="portfolio.html" class="nav-link active">
+            <i class="fa-solid fa-briefcase"></i>
+            <span>Portfolio</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <div class="sidebar-bottom">
+      <ul>
+        <li>
+          <a href="https://github.com/mrmedrano81" class="nav-link" target="_blank">
+            <i class="fa-brands fa-github"></i>
+            <span>GitHub</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/michael-medrano-46aa37259/" class="nav-link" target="_blank">
+            <i class="fa-brands fa-linkedin"></i>
+            <span>LinkedIn</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle navigation">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main Content -->
+  <main class="page-content">
+    <div class="port-inner">
+      <div class="section-label reveal">// portfolio</div>
+      <h1 class="port-title reveal d1">My Work</h1>
+      <p class="port-subtitle reveal d2">
+        A collection of projects spanning game development, machine learning, and software engineering.
+      </p>
+
+      <div class="port-grid">
+        <!-- Undergraduate Works -->
+        <a href="undergrad.html" class="port-card reveal d1">
+          <div class="port-card-img">
+            <img src="images/undergrad.png" alt="Undergraduate Works">
+          </div>
+          <div class="port-card-body">
+            <div class="port-card-tag">Academic</div>
+            <h3>Undergraduate Works</h3>
+            <p>Projects and coursework from my BS Computer Engineering program at UP Diliman — spanning TinyML, deep learning, and software architecture.</p>
+            <div class="port-card-link">
+              View Projects <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </div>
+        </a>
+
+        <!-- Game Development -->
+        <div class="port-card reveal d2">
+          <div class="port-card-img">
+            <img src="images/gridguardians.png" alt="Game Development">
+          </div>
+          <div class="port-card-body">
+            <div class="port-card-tag">Game Dev</div>
+            <h3>Game Development</h3>
+            <p>A collection of video game projects under our indie studio, Spiral Forge. Try the games on itch.io or browse the source code on GitHub.</p>
+            <div class="port-card-actions">
+              <a href="https://mrmedrano81.itch.io/" class="btn-sm" target="_blank">
+                <i class="fa-brands fa-itch-io"></i> itch.io
+              </a>
+              <a href="https://github.com/orgs/Spiral-Forge-Studio/repositories" class="btn-sm outline" target="_blank">
+                <i class="fa-brands fa-github"></i> GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const toggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+
+    toggle.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('open');
+    });
+    overlay.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('open');
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('in-view');
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => io.observe(el));
+  </script>
 </body>
 </html>

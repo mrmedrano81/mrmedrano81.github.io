@@ -1,285 +1,279 @@
-/* General Reset and Styling */
-* {
-    box-sizing: border-box;
-    padding: 0;
-    margin: 0;
-    font-family: FreeMono, monospace;
-    text-decoration: none;
+/* portfolioStyle.css — portfolio and undergrad page styles */
+
+/* ── Portfolio page ───────────────────────────── */
+
+.port-inner {
+  max-width: 960px;
+  padding: 72px 64px;
 }
 
-body {
-    overflow-x: hidden;
+.port-title {
+  font-family: var(--mono);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
 }
 
-/* Portfolio Header and Wrapper */
-.portfolio-header {
-    width: 100%;
-    height: 100%;
-    min-height: 100vh;
-    background: #222;
+.port-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  max-width: 500px;
+  line-height: 1.7;
+  margin-bottom: 52px;
 }
 
-.wrapper {
-    width: 1280px;
-    max-width: 95%;
-    margin: 0 auto;
-    padding: 0 20px;
+.port-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 22px;
 }
 
-header {
-    padding: 40px 0 30px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
+.port-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: var(--text-primary);
+  transition: border-color 0.2s, transform 0.2s;
 }
 
-/* Logo */
-.logo {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
+.port-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-4px);
 }
 
-.logo i {
-    height: 45px;
-    width: 45px;
-    background-color: #007ced;
-    border-radius: 50%;
-    color: #fff;
-    font-weight: 700;
-    font-size: 1.5rem;
-    padding: 10px;
-    margin-right: 5px;
-    cursor: pointer;
-    text-align: center;
+.port-card-img {
+  width: 100%;
+  height: 186px;
+  overflow: hidden;
 }
 
-.logo .logo-text {
-    font-size: 24px;
-    font-weight: 500;
-    color: #fff;
+.port-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
 }
 
-/* Navigation */
-nav .togglebtn {
-    width: 35px;
-    height: 35px;
-    position: absolute;
-    top: 45px;
-    right: 3%;
-    z-index: 5;
-    cursor: pointer;
-    display: none;
+.port-card:hover .port-card-img img {
+  transform: scale(1.05);
 }
 
-nav .togglebtn span {
-    display: block;
-    background-color: #007ced;
-    margin: 5px 0px;
-    width: 100%;
-    height: 3px;
-    transition: 0.3s;
-    transition-property: transform, opacity;
+.port-card-body {
+  padding: 20px 22px 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
-nav .navlinks {
-    list-style-type: none;
+.port-card-tag {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 8px;
 }
 
-nav .navlinks li {
-    display: inline-block;
+.port-card-body h3 {
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 10px;
 }
 
-nav .navlinks li a {
-    color: #e5e5e5;
-    margin-right: 2.5rem;
+.port-card-body > p {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  flex: 1;
+  margin-bottom: 18px;
 }
 
-nav .navlinks li a:hover{
-    color:#007ced;
-    margin-right: 2.5rem;
+.port-card-link {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap 0.15s;
 }
 
-h2 {
-    padding-bottom: 15px;
-    padding-top: 15px;
-    font-size: 2rem;
-    color:#007ced
+.port-card:hover .port-card-link {
+  gap: 10px;
 }
 
-section {
-    padding-bottom: 40px;
+.port-card-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
-footer {
-    background-color: #333;
+/* ── Shared buttons ───────────────────────────── */
+
+.btn-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition: opacity 0.15s, transform 0.15s;
 }
 
-/* Portfolio Container */
-.portfolio-container {
-    padding-top: 4rem;
-    text-align: center;
+.btn-sm:hover {
+  opacity: 0.86;
+  transform: translateY(-1px);
 }
 
-.portfolio-container h1 {
-    color: #007ced;
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
+.btn-sm.outline {
+  background: transparent;
+  color: var(--text-primary);
+  border-color: var(--border);
 }
 
-.portfolio-container p {
-    color: #e5e5e5;
-    margin-bottom: 2rem;
+.btn-sm.outline:hover {
+  background: var(--accent-glow);
+  border-color: var(--border-accent);
+  color: var(--accent);
 }
 
-/* Portfolio Items */
-.portfolio-items {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 40px;
-    justify-content: center;
+/* ── Undergrad page ───────────────────────────── */
+
+.ugrad-inner {
+  max-width: 960px;
+  padding: 72px 64px;
 }
 
-.portfolio-item {
-    background: #333;
-    border-radius: 5px;
-    overflow: hidden;
-    width: 320px;
-    box-shadow: 5px 7px 25px rgba(0, 0, 0, 0.5);
-    transition: transform 0.3s ease;
+.ugrad-title {
+  font-family: var(--mono);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
 }
 
-.portfolio-item:hover {
-    transform: translateY(-10px);
+.ugrad-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  max-width: 500px;
+  line-height: 1.7;
+  margin-bottom: 52px;
 }
 
-.portfolio-item img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
+.ugrad-section {
+  margin-bottom: 56px;
 }
 
-.portfolio-item h3 {
-    color: #007ced;
-    padding: 10px;
-    font-size: 1.2rem;
+.ugrad-section-heading {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
 }
 
-
-/* Paragraph Styling */
-.portfolio-item p {
-    color: #e5e5e5;
-    padding: 0 10px 0;
-    font-size: 0.8rem;
-    text-align: left;
+.ugrad-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 18px;
 }
 
-/* Bullet List Styling */
-.portfolio-item ul {
-    padding-left: 20px; /* Indent bullets */
-    margin-bottom: 10px; /* Space below lists */
-    color: #e5e5e5;
-    text-align: left;
+.ugrad-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
 }
 
-.portfolio-item ul li {
-    margin-bottom: 5px; /* Space between list items */
-    font-size: 0.8rem;
-    line-height: 1.5; /* Improve readability */
+.ugrad-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-3px);
 }
 
-/* Button */
-.btn {
-    display: inline-block;
-    padding: 10px 10px;
-    margin: 7px;
-    margin-top: 1rem;
-    margin-bottom: 1rem;
-    background: #007ced;
-    color: #fff;
-    text-decoration: none;
-    border-radius: 15px;
-    transition: background 0.3s ease;
-    font-size: 0.8rem;
+.ugrad-card-img {
+  width: 100%;
+  height: 148px;
+  overflow: hidden;
 }
 
-.btn:hover {
-    background: #084689;
+.ugrad-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
 }
 
-.inline-text {
-    color: #007ced;
-    font-weight: bold;
-    text-decoration: none;
-    transition: color 0.3s ease, transform 0.3s ease;
+.ugrad-card:hover .ugrad-card-img img {
+  transform: scale(1.04);
 }
 
-/* Responsive Adjustments */
-@media (max-width: 930px) {
-    nav .togglebtn {
-        display: initial;
-    }
-
-    .click {
-        top: 45px;
-    }
-
-    .click span {
-        position: absolute;
-        margin-top: 12px;
-    }
-
-    .click span:first-child {
-        transform: rotate(-40deg);
-    }
-
-    .click span:nth-child(2) {
-        opacity: 0;
-        margin: 0;
-    }
-
-    .click span:last-child {
-        transform: rotate(45deg);
-        top: 0;
-    }
-
-    nav .navlinks {
-        position: absolute;
-        top: 110px;
-        right: -100%;
-        bottom: 0;
-        width: 60%;
-        height: 100vh;
-        background-color: #222;
-        z-index: 3;
-        box-shadow: 5px 13px 30px rgba(0, 0, 0, 0.1);
-        transition: 0.5s;
-        padding: 25px 0px;
-    }
-
-    nav .navlinks li {
-        display: block;
-    }
-
-    nav .navlinks li a {
-        display: block;
-        margin-bottom: 15px;
-        text-align: center;
-    }
-
-    nav .navlinks.open {
-        right: 0;
-    }
+.ugrad-card-body {
+  padding: 16px 18px 20px;
 }
 
-@media (max-width: 768px) {
-    .portfolio-items {
-        flex-direction: column;
-        padding-top: 2rem;
-    }
+.ugrad-card-body h3 {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
 
-    .portfolio-item {
-        width: 90%;
-    }
+.ugrad-card-body p {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 10px;
+}
+
+.ugrad-card-body ul {
+  padding-left: 16px;
+  margin-bottom: 14px;
+}
+
+.ugrad-card-body ul li {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 4px;
+}
+
+.ugrad-card-body ul li b {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.ugrad-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+/* ── Responsive ───────────────────────────────── */
+
+@media (max-width: 960px) {
+  .port-inner, .ugrad-inner { padding: 52px 40px; }
+}
+
+@media (max-width: 540px) {
+  .port-inner, .ugrad-inner { padding: 36px 22px; }
+  .port-grid, .ugrad-grid { grid-template-columns: 1fr; }
 }
